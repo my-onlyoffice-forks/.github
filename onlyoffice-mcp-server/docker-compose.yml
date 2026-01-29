@@ -1,0 +1,13 @@
+version: '3'
+services:
+  onlyoffice:
+    image: onlyoffice/documentserver:latest
+    container_name: onlyoffice-doc-server
+    ports:
+      - "8081:80"
+    environment:
+      - JWT_ENABLED=false
+      - USE_UNAUTHORIZED_STORAGE=true
+    volumes:
+      - ./onlyoffice_data:/var/www/onlyoffice/Data
+      - ./onlyoffice_log:/var/log/onlyoffice
