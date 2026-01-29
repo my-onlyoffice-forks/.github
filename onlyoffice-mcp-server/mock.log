@@ -2,7 +2,7 @@ node:internal/modules/cjs/loader:1386
   throw err;
   ^
 
-Error: Cannot find module '/app/onlyoffice-mcp-server/dist/server.js'
+Error: Cannot find module '/app/onlyoffice-mcp-server/dist/mock-server.js'
     at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
     at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)

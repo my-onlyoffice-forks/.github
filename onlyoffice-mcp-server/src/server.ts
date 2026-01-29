@@ -30,7 +30,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
             type: "object",
             properties: {
                 docId: { type: "string", description: "The Document ID to connect to" },
-                url: { type: "string", description: "The WebSocket URL of the Document Server (defaults to ws://localhost:8080)" }
+                url: { type: "string", description: "The Base URL of the Document Server (defaults to http://localhost:8080)" }
             },
             required: ["docId"]
         },
@@ -57,7 +57,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
     if (name === "connect_document") {
         const docId = String(args?.docId);
-        const url = args?.url ? String(args.url) : "ws://localhost:8080";
+        const url = args?.url ? String(args.url) : "http://localhost:8080";
 
         if (activeClient) {
             activeClient.close();

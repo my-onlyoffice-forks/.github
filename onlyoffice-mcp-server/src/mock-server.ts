@@ -1,40 +1,35 @@
-import { WebSocketServer } from 'ws';
+import { Server } from 'socket.io';
+import { createServer } from 'http';
 
 const port = 8080;
-const wss = new WebSocketServer({ port });
+const httpServer = createServer();
+// We bind to the specific path that the client will request for 'doc123'
+const DOC_ID = "doc123";
+const PATH = `/doc/${DOC_ID}/c`;
 
-console.log(`Mock Document Server started on port ${port}`);
+const io = new Server(httpServer, {
+  path: PATH,
+  cors: { origin: "*" }
+});
 
-// Simple in-memory document state
-let documentContent = "";
+console.log(`Mock Document Server (Socket.IO) started on port ${port} with path ${PATH}`);
 
-wss.on('connection', (ws) => {
-    console.log('Client connected');
+io.on('connection', (socket) => {
+    console.log('Client connected to Mock Server');
 
-    ws.on('message', (message) => {
-        const msgStr = message.toString();
-        console.log('Received:', msgStr);
+    socket.on('message', (data) => {
+        console.log('Received:', data);
 
-        try {
-            const msg = JSON.parse(msgStr);
-
-            if (msg.type === 'auth') {
-                ws.send(JSON.stringify({ type: 'auth', status: 'success' }));
-            }
-            else if (msg.type === 'changes') {
-                // Apply changes (naive implementation)
-                if (msg.changes && Array.isArray(msg.changes)) {
-                    msg.changes.forEach((change: any) => {
-                        if (change.type === 'text') {
-                            documentContent += change.text; // Just append for now or use pos
-                            console.log(`Document updated: "${documentContent}"`);
-                        }
-                    });
-                }
-                ws.send(JSON.stringify({ type: 'ack' }));
-            }
-        } catch (e) {
-            console.error('Error parsing JSON:', e);
+        if (data.type === 'auth') {
+             // Respond with auth success
+             // ONLYOFFICE sends back the same type 'auth' with result 1
+             socket.send({ type: 'auth', result: 1 });
+        }
+        else if (data.type === 'saveChanges') {
+            console.log('Handling saveChanges...');
+            socket.send({ type: 'saveChanges', status: 'ok' });
         }
     });
 });
+
+httpServer.listen(port);

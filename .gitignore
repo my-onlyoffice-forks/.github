@@ -1,7 +1,0 @@
-node_modules/
-dist/
-*.log
-sdkjs/
-onlyoffice-mcp-server/node_modules/
-onlyoffice-mcp-server/dist/
-*.jsonl
